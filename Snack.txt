@@ -1,0 +1,21 @@
+public abstract class Snack implements VendItem{
+private String name;
+private double price;
+private static final String SOUND = "plop!";   
+public Snack(String n, double p){
+name = n;
+price = p;    
+}
+@Override
+public String getName(){
+return name;    
+}
+@Override
+public double getPrice(){
+return price;    
+}
+@Override
+public void buy(){
+System.out.println(SOUND);    
+}
+}

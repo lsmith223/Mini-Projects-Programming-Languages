@@ -1,0 +1,27 @@
+// Lauren Smith
+// Homework 24
+// 11/21/23
+import java.util.*;
+public class Homework24
+{
+ public static void main (String [] args){
+     Random rg = new Random();
+     int [] nums = new int [8];
+     System.out.print("List of random numbers between 1 and 7: ");
+     // filling array with random numbers
+     for (int i = 0; i < nums.length; i++){
+     nums[i] = rg.nextInt(7) + 1;
+     System.out.print(nums[i] + " ");
+     }
+     System.out.println(" ");
+     // calculating mode from array
+     System.out.print("Repeated numbers: ");   
+     for(int i = 0; i < nums.length; i++) {  
+     for(int j = i + 1; j < nums.length; j++) {  
+     if(nums[i] == nums[j]){
+     System.out.print(nums[j] + " ");
+    }
+    }
+    }
+}
+}

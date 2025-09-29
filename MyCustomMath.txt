@@ -1,0 +1,15 @@
+public class MyCustomMath{
+    public static double distance3D (double x1, double x2, double y1, double y2, double z1, double z2)
+    {
+      double distance = Math.pow(x1 - x2, 2) + Math.pow(y1 - y2, 2) + Math.pow(z1 - z2, 2);
+      distance = Math.sqrt(distance);  
+        return distance;
+    }
+    public static double lawOfCosines (double a, double b, double d)
+    {
+        double r = Math.toRadians(d);
+        double sidelength = Math.pow(a, 2) + Math.pow(b, 2) - 2 * a * b * Math.cos(r);
+        sidelength = Math.sqrt(sidelength); 
+        return sidelength;
+    }
+}

@@ -1,0 +1,85 @@
+// Written by Lauren Smith
+// Start 3/27/2024
+// Finished 3/27/24
+public class Character{
+// variables representing stats
+
+//represents the currentHP of the character
+protected int currentHP;
+
+// represents how much HP the character starts with
+protected int maxHP;
+
+protected int attackStat;
+protected int defenseStat; 
+protected int dodgeStat; 
+
+// custom constructor for character, to pass any numbers
+public Character(int hp, int attack, int defense, int dodge){
+maxHP = hp;
+currentHP = maxHP;
+attackStat = attack;
+defenseStat = defense;
+dodgeStat = dodge; 
+}
+//accessor method
+public int getDodge(){
+return dodgeStat;
+}
+
+// BUTTONS
+// separated all the methods, for easy calling in game class
+
+// ATTACK BUTTON 
+// passes in a character called target
+public void Attack(Character target){
+System.out.println("Attack method running...");
+// calculates how much damage an enemy attack does
+int damage = (this.attackStat - target.defenseStat) * 2;
+// then calls takeDamage method with the amount of damage calculated 
+System.out.println(damage + " damage attack");
+target.takeDamage(damage);
+}
+// take damage
+public void takeDamage(int damage){
+System.out.println("takeDamage method running...");
+System.out.println("Before damage: " + currentHP);
+currentHP = currentHP - damage;
+// checks to make sure HP doesn't go below zero
+if (currentHP < 0){
+currentHP = 0;
+}
+System.out.println("After damage... " + currentHP);
+}
+// HEAL BUTTON 
+public void heal(int amount){
+
+// heals character for the amount specified 
+System.out.println("heal method running...");
+System.out.println("before heal: " + currentHP);
+currentHP = amount + currentHP; 
+// makes sure healing doesn't heal above your maxHP 
+if (currentHP > maxHP){
+currentHP = maxHP; 
+
+}
+System.out.println("after heal... " + currentHP);
+}
+
+//check if character is alive, returns false or true boolean 
+public boolean isAlive(){
+if (currentHP == 0){
+System.out.println("Character or Enemy is dead");
+return false;
+}
+else{
+System.out.println("Character or Enemy is still alive");
+return true;
+}
+}
+// resets stats 
+public void reset(){
+System.out.println("Reset method run.");
+currentHP = maxHP;    
+}
+}

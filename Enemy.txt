@@ -1,0 +1,29 @@
+// Written by Lauren Smith
+// Started 3/27/24
+// Finished 3/27/24
+import java.util.Random;
+
+public class Enemy extends Character{
+
+    public Enemy(int chp, int hp, int attack, int defense, int dodge){
+    super(hp, attack, defense, dodge);    
+    }
+    
+    public void enemyAttack(Character target){
+    //chance for character to dodge an attack based on their dodge stat
+    Random r = new Random();
+    // random number is rolled between 1-10
+    int fun = r.nextInt(10) + 1;
+    
+    if (fun < target.getDodge()){
+    // attacked is dodged if the fun value is less than the dodge stat
+    System.out.println("Enemy attack Dodged!");
+    }
+    else{
+    // if the attack is not dodged, normal attack proceeds 
+    int damage = (this.attackStat - target.defenseStat) * 2;
+    target.takeDamage(damage);
+    }
+    }
+}
+    

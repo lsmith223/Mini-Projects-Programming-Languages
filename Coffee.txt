@@ -1,0 +1,23 @@
+public class Coffee implements VendItem{
+private int ounces;
+public Coffee (int oz){
+ounces = oz;
+}
+@Override
+public String getName(){
+return ounces + "-ounce Coffee";    
+}
+@Override
+public double getPrice(){
+return .50 * ounces;    
+}
+@Override
+public void buy(){
+System.out.println("Please place cup.");
+System.out.print("vr");    
+for (int i = 0; i < ounces; i++){
+System.out.print("m");
+}
+System.out.println();
+}
+}

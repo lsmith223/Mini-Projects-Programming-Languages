@@ -1,0 +1,121 @@
+; numsOrdered: demos use of internal & external functions, stack params
+%include "bookio.asm"
+global _main
+extern _maxofthree
+
+segment .text
+
+_input:
+    mov eax, prompt          
+    call print_string        
+    call read_int            
+    ret 
+	
+_output:
+    pop eax         
+    call print_int  
+    call print_nl   
+    ret
+
+
+	_main:
+	; prompt & read 3 values
+	call _input            
+    mov [num1], eax        
+
+    call _input             
+    mov [num2], eax       
+
+    call _input             
+    mov [num3], eax       
+	
+	
+	; find min
+	; put args in registers function expects
+	push dword[num1]
+	push dword[num2]
+	push dword[num3]
+	call _minofthree
+	mov dword[min], eax
+	
+	; find mid
+	push dword[num1]
+	push dword[num2]
+	push dword[num3]
+	call _midofthree
+	mov dword[mid], eax
+	
+	; find max
+	push dword[num1]
+	push dword[num2]
+	push dword[num3]
+	call _maxofthree
+	mov dword[max], eax
+	
+	; print results in order
+    mov eax, result         
+    call print_string
+    call print_nl           
+
+    ; output the min, mid, and max values
+    push dword[min]         
+    call _output             
+    
+    push dword[mid]         
+    call _output             
+    
+    push dword[max]         
+    call _output             
+	mov eax, 0
+	ret
+
+
+	
+	_minofthree:
+    ;int x = a < b ? a : b,	// if (a<b) x=a; else x=b;
+    ;    y = a < c ? a : c; // if (a<c) y=a; else y=c;
+    ;return x < y ? x : y;	// if (x<y) return x; else return y;
+	;
+	mov	eax, [esp+4]	; first arg
+	mov	ecx, [esp+8]	; second arg
+	mov	edx, [esp+12]	; third arg
+	cmp	eax, ecx
+	cmovg	eax, ecx	; switch if eax < ecx
+	cmp	eax, edx
+	cmovg	eax, edx	; switch if eax < edx
+	ret
+	
+	_midofthree:
+	mov	eax, [esp+4]	; a
+	mov	ecx, [esp+8]	; b
+	mov	edx, [esp+12]	; c
+	
+	mov ebx, eax		; x = a
+	cmp eax, ecx		; if(a > b)
+	cmovg ebx, ecx		; x = b
+	push ebx			; hold onto x
+	
+	mov ebx, eax		; y = a
+	cmp eax, ecx		; if(a < b)
+	cmovl ebx, ecx		; y = b	
+
+	mov eax, ebx		; z = y
+	cmp ebx, edx		; if(y > c)
+	cmovg eax, edx		; z = c
+		
+	pop ebx				; x = x
+	cmp ebx, eax		; if (x > z)
+	cmovg eax, ebx 		; z = x
+	ret
+	
+segment .data
+prompt: db "Enter a number: ", 0
+result: db "In order they are", 0
+
+segment .bss
+num1: resd 1
+num2: resd 1
+num3: resd 1
+max: resd 1
+min: resd 1
+mid: resd 1

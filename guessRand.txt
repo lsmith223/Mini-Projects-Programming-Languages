@@ -1,0 +1,88 @@
+%include "bookio.asm"	
+						
+extern getRand ; use getRand 						
+
+global _main		
+						
+						
+						
+						
+segment .text			
+						
+						
+	_main:			
+		
+		enter 0, 0		; preserves ebp & esp, creates stack frame
+		pusha			; save all the registers on the stack 
+
+		; call and store random number 
+		mov eax, 1000 ; limit of 1000
+		call getRand ; call funct
+		mov ebx, eax ; store actual # in ebx 
+		
+		xor ecx, ecx ; set reg back to 0 
+		
+		.game_loop: 
+		
+		; prompt and store user's guess in eax
+		mov eax, prompt1
+		call print_string  
+		call read_int 
+		mov [guess], eax
+		
+		inc ecx ; inc guess count 
+		cmp eax, ebx ; compare guess with the actual #
+		je correct_guess ; jump if correct 
+		
+		cmp ecx, 25
+		jge game_over
+		
+		cmp eax, ebx ; otherwise find if the guess is too high or too low
+		jg too_high 
+		jmp too_low
+		
+		.game_over:
+		mov eax, gameover
+		call print_string
+		jmp play_again
+		
+		.too_high: 
+		mov eax, high 
+		call print_string ; tell user guess is too high
+		jmp game_loop ; go back to guessing 
+		
+		.too_low:
+		mov eax, low
+		call print_string ; tell user guess is too low 
+		jmp game_loop ; go back to guessing 
+		
+		.correct_guess:
+		mov eax, right 
+		call print_string ; tell the user they won!
+		
+		.play_again: 
+		mov eax, again
+		call print_string
+		call read_char
+		mov [char], al ; can put in al cause it's only a char
+		cmp al, 'y' ; if the user types y, then replay!
+		je _main 
+		
+		
+		.endloop:
+		popa			; restore registers
+		mov eax, 0	
+		leave			; clean up stack frame
+		ret				; return
+		
+segment .data
+prompt1 db "Enter a guess: ", 10, 0	
+high db "Too high", 10, 0
+low db "Too low", 10, 0 
+right db "You got it!", 10, 0
+gameover db "You lose!", 10, 0 
+again db "Play again? y/n", 10, 0 
+	
+segment .bss
+guess resd 1
+char resb 1 ; 1 byte

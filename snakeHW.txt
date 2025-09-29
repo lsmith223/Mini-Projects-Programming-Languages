@@ -1,0 +1,126 @@
+/**
+ * homework 7: snake game class
+ * data structures
+ * 
+ * 
+ * @author Lauren Smith
+ * @version 3/6/25
+ */ 
+public class Snake{
+  
+// body holds an array of positions that the snake inhabits
+private Position[] body;
+// size is the # of positions the snake inhabits, & the size of the snake
+private int size;
+
+//default constructor that default creates a snake, it's size and positon
+public Snake(){
+    size = 3; 
+    //declare size of body
+    body = new Position[3];
+    body[0] = new Position(6,5);
+    body[1] = new Position(7,5);
+    body[2] = new Position(8,5);
+}
+
+// public method grow
+// no inputs or outputs
+// grows the space of the body[] by 2 to allocate for more positions
+// use grow() from IntArrayStack for reference!
+public void grow(){
+    Position temp[] = new Position[body.length * 2];
+    for (int i = 0; i < body.length; ++i){
+        temp[i] = body[i];
+    }
+    body = temp;
+}
+
+//public method eat
+// called when the snake eats a fruit
+// no inputs or outputs
+// reference push() from IntArrayStack
+public void eat(){
+    // makes sure we have enough space in the body array
+    if (size >= body.length){
+        grow();
+    }
+    // body[size] is the tail 
+    // last possible position --> body[size - 1] 
+    // clone body[size - 1] and set the position of it to body[size]
+    // using getRow and getCol from Position, but u could also implement cloneable
+    // since body holds positions we must make a "new" position object
+    body[size] = new Position(body[size - 1].getRow(), body[size - 1].getCol());
+    //updates the size of the snake 
+    size++;
+}
+
+
+public void move(int rowUpdate, int colUpdate){
+ // store the head
+ Position head = body[0];   
+ 
+ // shift the body positions of the snake back
+ // start at the tail, since we are subtracting
+ // tail = size - i 
+ for (int i = size - 1; i > 0; --i){
+  body[i] = body[i - 1];   
+ }
+ // update the new head 
+ body[0] = new Position(head.getRow() + rowUpdate, head.getCol() + colUpdate);
+}
+
+// returns a boolean
+// takes in a position input
+public boolean contains(Position input){
+for (int i = 0; i < size; ++i){
+ if (body[i].equals(input)){
+     return true;    
+ } 
+ }
+return false;  
+ }
+ 
+// checks to see if the snake hits a wall
+// returns boolean 
+public boolean wallCollision(){
+// create a local instance of head and it's row and col values 
+Position head = body[0];
+int row = head.getRow();
+int col = head.getCol();
+// check if any of the rows or cols are equal to 0 or 9, aka if a snake hits a wall
+if (row == 0 || row == 9 || col == 0 | col == 9){
+return true; 
+}
+return false;
+}
+
+//checks if the snake collides with itself
+// returns a boolean 
+public boolean selfCollision(){
+ for (int i = 1; i < size; ++i){
+  if (body[0].equals(body[i])){
+    return true; 
+  }
+ }
+ return false;
+}
+
+// checks for wallCollision and selfCollision 
+// returns a boolean
+public boolean collision(){
+if (wallCollision() || selfCollision()){
+     return true; 
+}
+return false;
+}
+
+// accessor returns int size
+public int getSize(){
+    return size;
+}
+
+//accessor returns Position[] body 
+public Position[] getBody(){
+    return body;
+}
+}

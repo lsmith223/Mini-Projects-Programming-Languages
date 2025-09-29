@@ -1,0 +1,44 @@
+//Name: Lauren Smith
+
+import java.awt.Graphics;
+import java.awt.Color;
+
+public class Dinosaur{
+ //3
+ private int x;
+ private int y;
+ private int dy;
+ private boolean left;
+ public Dinosaur(){
+ x = 50;
+ y = 150;
+ dy = 1; 
+ left = true; 
+ }
+ public void jump(){
+ if (y == 150){
+ dy = -20;  
+ }
+ }
+ public void fall(){
+ y = y + dy;
+ dy = dy + 2;
+ if (y > 150){
+  y = 150;
+ }
+ if (dy > 20){
+ dy = 20;
+ }
+ }
+ public void draw(Graphics g){
+ g.setColor(Color.RED);     
+ if (left){
+ g.fillRect(x, y, 20,75); 
+ g.fillRect(x + 20, y, 20, 70);
+ } else {
+ g.fillRect(x, y, 20, 70);
+ g.fillRect(x + 20, y, 20, 75);
+ }
+ left = !left;
+ }
+}

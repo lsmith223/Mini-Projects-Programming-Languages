@@ -1,0 +1,34 @@
+// Lauren Smith
+// Homework 12 (New Years' Countdown)
+// 9/29/23
+import java.util.*;
+public class NewYearsCountdown
+{ // start class
+public static void main (String [] args)
+{ //start main
+    Scanner kb = new Scanner(System.in);
+    int n = 0;
+    //do while loop start
+    do {
+    System.out.println("Please enter an integer between 10 and 200.");
+    n = kb.nextInt();
+    } while (n > 200 || n < 10);
+    // do while loop end
+    System.out.println("Starting the countdown!");
+    // while loop start
+    while (n >= 0)
+    {
+    if(n % 10 == 0 && n > 0){
+     System.out.println(n);
+     System.out.println("Cheer!");
+    } else if (n == 0){
+    System.out.println("Happy New Year!");    
+    }
+    else{
+     System.out.println(n);
+    }
+    n = n - 1;
+    } // while loop end
+    System.out.print("2024!");
+    }  //end main
+} //end class

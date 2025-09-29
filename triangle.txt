@@ -1,0 +1,50 @@
+%include "bookio.asm"
+
+global _main
+
+segment .text
+
+_main:
+
+    enter 0, 0            ; preserves ebp & esp, creates stack frame
+
+    pusha                ; save all the registers on the stack
+
+    ;;;;; code ;;;;;
+
+    mov eax, msg
+    call print_string     
+	call read_int
+    mov [limit], eax        ; ask user for height input and store it 
+
+    mov ecx, [limit]        ; outer loop counter to ecx
+
+.outer:
+    mov ebx, ecx            ; set inner loop counter ebx to ecx
+
+.inner:
+    cmp ebx, 0
+    je .endline             
+
+    mov eax, ebx            ; move ebx to eax
+    call print_int          ; print current number
+    mov eax, space          ; print a space between numbers
+    call print_string
+
+    dec ebx                 ; Decrement inner loop counter
+    jmp .inner              ; Repeat inner loop
+
+.endline:
+    call print_nl           ; newline 
+    loop .outer             ; subtract ecx and repeat outer loop
+
+.endloop:
+    popa                    ; restore all registers
+    mov eax, 0
+    leave
+    ret
+
+segment .data
+msg: db 'Input the height of the triangle: ', 10, 0
+space: db ' ', 0
+limit: dd 0

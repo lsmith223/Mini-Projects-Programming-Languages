@@ -1,0 +1,13 @@
+public class Gardettos extends Snack{
+public Gardettos(){
+// can use super since we extend snack, therefore super refers to the default
+// constructor in Snack to create a snack object
+super("Gardettos", 2.00);  
+}
+@Override
+public void buy(){
+System.out.print("crinkle... ");
+// super refers to the extended class (Snack) original method (buy());
+super.buy();
+}
+}

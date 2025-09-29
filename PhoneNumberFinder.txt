@@ -1,0 +1,170 @@
+// Lauren Smith
+// Program 2 
+// 10/27/23
+import java.util.*;
+public class PhoneNameFinder
+{
+    public static void main (String [] args)
+    {
+     Scanner kb = new Scanner(System.in);
+     String phoneNum = "0";
+     String phoneWord = "0";
+     //dowhile loop trap to make user enter a valid seven digit phone number
+     do {
+     System.out.println("Please enter a valid seven digit phone number.");   
+     phoneNum = kb.next();
+    } while (phoneNum.length() < 7); 
+    System.out.println("Letter choices:");
+    // very large for loop that gives letter choices for each number the user inputted
+     for (int n = 0; n < 7; n++) { //start loop
+    if (phoneNum.charAt(n) == '2'){
+    System.out.println("2: ABC");
+    continue;
+      } else if (phoneNum.charAt(n) == '3'){
+    System.out.println("3: DEF");
+    continue;
+      } else if (phoneNum.charAt(n) == '4'){
+    System.out.println("4: GHI");
+    continue;
+      } else if (phoneNum.charAt(n) == '5'){
+    System.out.println("5: JKL"); 
+    continue;
+      } else if (phoneNum.charAt(n) == '6'){
+    System.out.println("6: MNO");
+    continue;
+      } else if (phoneNum.charAt(n) == '8'){
+    System.out.println("8: TUV");
+    continue;
+      } else if (phoneNum.charAt(n) == '9'){
+    System.out.println("9: WXYZ");
+    continue;
+      } else if (phoneNum.charAt(n) == '7'){
+    System.out.println("7: PQRS");
+    continue;
+      } //end else if chain
+    }   //end loop
+    //int x counts how many individual characters in the word passed the test, we're looking for 7 for the word to be valid
+    // chain ends once x = 7. if x = 0 the loop runs again  
+    int x = 0;
+    // start while loop that forces user to continue until a correct word is found for inputted phone number
+    while (x != 7)
+    {
+     System.out.print("Please enter a valid seven-letter word (in all caps): "); 
+     phoneWord = kb.next();
+    // for loop that cycles through each number in a seven-digit phone number
+    for (int n = 0; n < 7; n++)
+    {
+    // first if statement checks what number it's looking at
+    // 1
+    if (phoneNum.charAt(n) == '2')
+    {
+    //second if statement checks if the assigned letters are used
+    // if the assigned letters are used, x is plus one, showing that one of the words is successful. all 7 have to be successful
+    // for the program to end the chain 
+    // if this fails, program sets x to zero and breaks so the while statement can start all over
+    if (((phoneWord.charAt(n) == 'A') || phoneWord.charAt(n) == 'B' || phoneWord.charAt(n) == 'C'))
+    {
+    x++;
+    continue;
+    } else {
+    System.out.println(phoneWord + " is not valid.");
+    x = 0;
+    break;
+    }
+    }
+    // 2
+        else if (phoneNum.charAt(n) == '3')
+    {
+    if (((phoneWord.charAt(n) == 'D') || phoneWord.charAt(n) == 'E' || phoneWord.charAt(n) == 'F'))
+    {
+    x++;
+    continue;
+    } else {
+    System.out.println(phoneWord + " is not valid.");
+    x = 0;
+    break;
+    }
+    }
+    // 3
+        else if (phoneNum.charAt(n) == '4')
+    {
+    if (((phoneWord.charAt(n) == 'G') || phoneWord.charAt(n) == 'H' || phoneWord.charAt(n) == 'I'))
+    {
+    x++;
+    continue;
+    } else {
+    System.out.println(phoneWord + " is not valid.");
+    x = 0;
+    break;
+    }
+    }
+    // 4 
+        else if (phoneNum.charAt(n) == '5')
+    {
+    if (((phoneWord.charAt(n) == 'J') || phoneWord.charAt(n) == 'K' || phoneWord.charAt(n) == 'L'))
+    {
+    x++;
+    continue;
+    } else {
+    System.out.println(phoneWord + " is not valid.");
+    x = 0;
+    break;
+    }
+    }
+    // 5 
+        else if (phoneNum.charAt(n) == '6')
+    {
+    if (((phoneWord.charAt(n) == 'M') || phoneWord.charAt(n) == 'N' || phoneWord.charAt(n) == 'O'))
+    {
+    x++;
+    continue;
+    } else {
+    System.out.println(phoneWord + " is not valid.");
+    x = 0;
+    break;
+    }
+    }
+    // 6
+    else if (phoneNum.charAt(n) == '7')
+    {
+        if (phoneWord.charAt(n) == 'P' || phoneWord.charAt(n) == 'Q' || phoneWord.charAt(n) == 'R'|| phoneWord.charAt(n) == 'S')
+        {
+        x++;
+        continue;
+        } else {
+        System.out.println(phoneWord + " is not valid.");
+        x = 0;
+        break;
+        }
+    }
+    // 7 
+        else if (phoneNum.charAt(n) == '8')
+    {
+    if (((phoneWord.charAt(n) == 'T') || phoneWord.charAt(n) == 'U' || phoneWord.charAt(n) == 'V'))
+    {
+    x++;
+    continue;
+    } else {
+    System.out.println(phoneWord + " is not valid.");
+    x = 0;
+    break;
+    }
+    }
+    //8 
+    else if (phoneNum.charAt(n) == '9')
+    {
+        if (phoneWord.charAt(n) == 'W' || phoneWord.charAt(n) == 'X' || phoneWord.charAt(n) == 'Y'|| phoneWord.charAt(n) == 'Z')
+        {
+        x++;
+        continue;
+        } else {
+        System.out.println(phoneWord + " is not valid.");
+        x = 0;
+        break;
+        }
+    }
+    } //end for loop
+} //end while loop
+System.out.print("Yes, you can make the word " + phoneWord + " with the phone number " + phoneNum + "!");
+}
+}

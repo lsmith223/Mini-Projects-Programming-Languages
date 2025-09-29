@@ -1,0 +1,28 @@
+// Lauren Smith
+// Homework 9 - Distance finder 
+// 9/28/23
+
+import java.util.*;
+public class Distance
+{
+    public static void main(String[] args)
+    {
+        Scanner kb = new Scanner(System.in);
+        Random rg = new Random();
+        int signal;
+        System.out.println("Please enter an integer: ");
+        // catches an exception in case user enters something other than an integer. assigns 22 as value if there is an exception.  
+        try { 
+            signal = kb.nextInt();
+        }
+        catch (InputMismatchException e1){
+        System.out.print("You didn't follow the directions :(");
+        signal = 22;
+        }
+        // calculates a random value between 44 and -44 
+        int noise = rg.nextInt(89)-44;
+        // makes user input and random noise value positive and adds them together
+        int distance = Math.abs(noise) + Math.abs(signal);
+        System.out.print("The distance is: " + distance);
+    } //end main
+    } // end class

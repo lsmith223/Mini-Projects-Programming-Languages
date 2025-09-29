@@ -1,0 +1,19 @@
+import java.awt.event.KeyAdapter;
+import java.awt.event.*;
+
+// Lauren Smith
+// 5 
+public class KeyJumper extends KeyAdapter{
+ Dinosaur dino;
+ public KeyJumper(Dinosaur d){
+ dino = d;
+ }
+ public void keyPressed(KeyEvent e){
+  if (e.getKeyCode() == KeyEvent.VK_SPACE){
+  dino.jump();   
+  }
+  if (e.getKeyCode() == KeyEvent.VK_UP){
+  dino.jump();
+  }
+ }
+}

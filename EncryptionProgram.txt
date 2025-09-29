@@ -1,0 +1,22 @@
+// Lauren Smith
+// Encryption Program  (kind of)
+// 9/7/23
+import java.util.Scanner;
+public class EncryptProgram
+{
+    public static void main (String [] args)
+    {
+        Scanner kb = new Scanner(System.in); 
+        // user inputs word and program returns it to screen
+        System.out.println("Please type in a word to encrpyt.");
+        String word = kb.next();
+        System.out.print("You entered: " + word);
+        // gets length, first, and last character of the inputted word
+        int len = word.length();
+        // note for myself: the name of a variable can't be the same as a method (e.g length
+        char firstchar = word.charAt(0);
+        char lastchar = word.charAt(len-1);
+        String encryptedword = word.replace(firstchar, lastchar);
+        System.out.print("\nYour word encrypted is: " + encryptedword);
+    } //end main
+} //end class

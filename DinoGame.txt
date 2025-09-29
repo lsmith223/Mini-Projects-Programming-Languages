@@ -1,0 +1,97 @@
+// Lauren Smith
+// Started 3/13/24
+
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.Timer;
+import java.awt.event.ActionListener;
+import java.awt.event.ActionEvent;
+import java.awt.Color;
+
+//2
+public class DinoGame extends JFrame{
+ 
+ private SkyPanel sky;
+ private JLabel scene;
+ Dinosaur dino;
+ private Timer t;
+ private int frames;
+ private boolean cyan = true; //starts cyan 
+ private KeyJumper key;
+ private MousePauser pause;
+ private boolean paused; 
+ public static void main (String [] args){
+  // create a new DinoGame object from DinoGame class, named dg 
+  // creates the JFrame, since we extend it from DinoGame 
+  
+  DinoGame dg = new DinoGame();
+
+ }
+ 
+  public DinoGame(){
+  // DinoGame IS the window, that's why we don't have to refer to what window it's setting
+ setTitle("You are offline.");
+ setSize(600,300);
+ setDefaultCloseOperation(EXIT_ON_CLOSE);
+ frames = 0;
+ 
+ //declare private SkyPanel sky as a new skyPanel, then add it to the window
+ sky = new SkyPanel();
+ add(sky);
+ 
+ // create a new SceneIcon, declare private JLabel scene as a new SceneIcon, then add scene to sky panel 
+ dino = new Dinosaur();
+ SceneIcon sceneIcon = new SceneIcon(600, 300, dino);
+ scene = new JLabel(sceneIcon);
+ sky.add(scene);
+ 
+ //5 
+ //create a new KeyJumper for dino
+ key = new KeyJumper(dino);
+ // add a keylistener for the dino
+ addKeyListener(key);
+ 
+ //6
+ //create a new MousePauser for dino and the current dinoGame, referred to by this
+ pause = new MousePauser(dino, this);
+ addMouseListener(pause);
+ paused = false; 
+ 
+ //4 
+ // creating a new Timer with anonymous ActionListener and 100ms as arguments 
+ // Needs );
+ t = new Timer(100, new ActionListener(){
+ public void actionPerformed(ActionEvent e){
+ if (!paused){
+ frames++;
+ sky.setScore(frames * 10);
+ if (frames % 50 == 0){
+ if (cyan){
+ sky.setBackground(Color.BLACK);
+ } else {
+ sky.setBackground(Color.CYAN);
+ }
+ cyan = !cyan; //update 
+ }
+ //keep on bottom 
+ dino.fall();
+ repaint();      
+ }
+ }
+ });
+ // make sure to start timer
+ t.start();
+ 
+ //keep at bottom for program 2 work 
+ revalidate();
+ repaint();
+ setVisible(true);
+ }
+ //6
+ public void pause(){
+ paused = true;   
+ }
+ public void unpaused(){
+ paused = false;   
+ }
+}

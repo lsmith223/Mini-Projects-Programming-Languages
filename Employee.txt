@@ -1,0 +1,43 @@
+import java.util.Random;
+import java.util.Arrays;
+
+//Lauren Smith Exam 1B
+//3 - Create Employee class
+public class Employee implements Comparable<Employee>{
+ //4 - Create private static variables
+ private String name;
+ private int productivity;
+ private int salary;
+ //5 - Create Random
+ private static final Random rg = new Random(9);
+ //6 - Custom Constructor
+ public Employee(Applicant app){
+ name = app.getName();
+ salary = 50000 + (2000 * app.getYears());
+ productivity = 0;
+ //6c
+ for (int i = app.getYears(); i > 0; i--){
+     productivity = productivity + rg.nextInt(3);
+ }
+ }
+ //7 - public accessors
+ public String getName(){
+ return name;   
+ }
+ public int getProductivity(){
+ return productivity;
+ }
+ public int getSalary(){
+ return salary;
+ }
+ //8 - toString method
+ public String toString(){
+ String temp = name + ", " + "Productivity: " + productivity + ", " + "Salary: " + salary;     
+ return temp;    
+ }
+ // 9 
+ public int compareTo(Employee app){
+  return this.getName().compareTo(app.getName());  
+  
+ }
+ }

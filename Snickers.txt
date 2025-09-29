@@ -1,0 +1,6 @@
+public class Snickers extends Snack{
+public Snickers(){
+// super refers to the Snack object constructor 
+super("Snickers", 2.25);   
+}
+}

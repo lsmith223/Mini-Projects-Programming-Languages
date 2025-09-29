@@ -1,0 +1,58 @@
+// Lauren Smith 
+// Homework 11 (Add or Subtract two inputs)
+// 9/28/23
+import java.util.*;
+public class AddSubtractProgram
+{ //start main
+    public static void main (String [] args)
+    { //start class
+        Scanner kb = new Scanner(System.in);
+        System.out.println("Add or subtract?");
+        String choice = kb.next();
+        int x = 0;
+        int y = 0;
+        int answer = 0;
+        System.out.print("Enter an integer: ");
+        try {
+        x = kb.nextInt();}
+         catch(InputMismatchException e1){
+        
+        System.out.print("Invalid operation choice. Program quitting..");
+            System.exit(1);
+        }
+        System.out.print("Enter another integer: ");
+        try {
+        y = kb.nextInt();}
+        catch(InputMismatchException e2){
+            System.out.print("Invalid operation choice. Program quitting..");
+        }
+        if (choice.equalsIgnoreCase("add"))
+        {
+         answer = x + y;
+        }
+        else if (choice.equalsIgnoreCase("subtract"))
+        {
+           answer = x - y;
+           if (answer > 0){
+               System.out.println("The first integer is greater than the second integer.");
+               
+            }
+            if (answer < 0)
+            {
+                System.out.println("The first integer is smaller than the second integer.");
+            }
+           }
+           else 
+        {
+            System.out.print("Invalid operation choice. Program quitting..");
+            System.exit(1);
+        }
+        System.out.println("The answer is: " + answer);
+        if(answer == 7)
+        {
+        System.out.print("That's a great number!");
+        }
+        } // end main
+    } //end class
+        
+    

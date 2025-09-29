@@ -1,0 +1,36 @@
+
+//Name: Lauren Smith
+
+public class Applicant implements Comparable{
+    // to implement comparable, we need the compareTo statement for it to compile 
+    private String name;
+    private int years;
+    
+    /**
+     * A custom constructor that creates an Applicant with
+     * the input name and years of experience.
+     * @param n - the name for this Applicant, may be any String
+     * @param y - the number of years of experience for this Applicant,
+     *            which should be non-negative, but this is not enforced.
+     */
+    public Applicant(String n, int y){
+        name = n;
+        years = y;
+    }
+    //1
+    public String getName(){
+    return name;
+    }
+    public int getYears(){
+    return years;
+    }
+    //2
+    // need an anonymous object, since we're not implementing Comparable<Applicant>
+    public int compareTo(Object other){
+    // need casting since we are using an anonymous Object in the method call
+    Applicant otherApplicant = (Applicant) other;  
+    // gives a positive number to show it's greater, a 0 if it's equal, and a negative if it's smaller
+    // works since we are using ints, we'd have to use if statements if it was a string with the equals() method
+    return years - otherApplicant.years;
+    }
+}

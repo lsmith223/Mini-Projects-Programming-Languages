@@ -1,0 +1,37 @@
+// Lauren Smith
+// Homework 13 (Two-Four-Six-Eight Program)
+// Oct 3rd, 2023
+import java.io.*;
+import java.util.Random;
+public class TwoFourSixEight
+{ //start class
+    public static void main (String [] args)
+    { // start main
+        FileOutputStream outs = null;
+        PrintWriter file = null;
+        Random rg = new Random();
+        int count = 0;
+        
+        // file creation code 
+        try {
+        outs = new FileOutputStream("appreciate.txt");
+        } 
+        catch (FileNotFoundException e1) {
+            System.out.println("Error accessing file");
+            System.exit(1);
+        } // end file creation code
+        file = new PrintWriter(outs);
+        // while loop code 
+        while (count < 24) {
+        int randomNum = rg.nextInt(4) + 1;
+        randomNum = randomNum * 2;
+        file.print(randomNum + "  ");
+        count = count + 1;
+        if (count % 4 == 0) {
+            file.println();
+        }
+        }
+        System.out.print("appreciate.txt file created sucessfully!");
+        file.close();
+    } //end main
+} //end class 

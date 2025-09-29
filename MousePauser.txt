@@ -1,0 +1,24 @@
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+//Lauren Smith
+//6
+public class MousePauser extends MouseAdapter{
+ //representation of dino
+ Dinosaur dino;
+// representation of game
+ DinoGame game;
+ 
+ public MousePauser(Dinosaur d, DinoGame g){
+ dino = d;
+ game = g;
+ } 
+ public void mouseClicked(MouseEvent e){
+ dino.jump();    
+ }
+ public void mouseExited(MouseEvent e){
+ game.pause();
+ }
+ public void mouseEntered(MouseEvent e){
+ game.unpaused();
+ }
+}

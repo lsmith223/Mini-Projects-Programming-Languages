@@ -1,0 +1,19 @@
+// Lauren Smith
+// Homework 6, Volume of a Sphere Finder
+// 9/20/23
+import java.util.Scanner;
+public class VolumeFinder
+{ // start class
+ public static void main (String [] args)
+ { // start main
+     Scanner kb = new Scanner(System.in);
+     System.out.println("Calculate the volume of a Sphere");
+     System.out.println("Enter the radius of the sphere");
+     // assigns user input as radius value
+     double radius = kb.nextDouble();
+     // does formula for a volume of a sphere, with radius equal to input
+     double ans = Math.pow(radius, 3.0) * Math.PI * 4 / 3; 
+     // outputs answer to screen
+     System.out.printf("The volume of your sphere is %.2f units^3", ans);
+ } //end main
+} //end class

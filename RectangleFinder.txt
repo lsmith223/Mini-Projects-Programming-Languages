@@ -1,0 +1,29 @@
+// Lauren Smith
+// Homework 3: Rectangle Perimeter and Area Finder
+// 8/31/23
+import java.util.Scanner;
+public class RectangleFinder
+{
+    public static void main (String [] args)
+    {
+        Scanner kb = new Scanner(System.in);
+    //define variables
+    double width;
+    double length;
+    // getwidth
+    System.out.println("Please input the width of your rectangle.");
+    width = kb.nextDouble();
+    System.out.println("You entered: " + width + " for your width!");
+    // get length
+    System.out.println("Please input the length of your rectangle.");
+    length = kb.nextDouble();
+    System.out.println("You entered: " + length + " for your length!");
+    // calculates the perimeter and area
+    double perimeter = 2 * width + 2 * length;
+    double area = width * length;
+    // outputs perimeter and area
+    System.out.println("The Perimeter of your rectangle is.. " + perimeter + " units");
+    System.out.print("The Area of your rectangle is.. " + area + " m^2");
+    
+    } //end main 
+} //end class

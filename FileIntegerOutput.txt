@@ -1,0 +1,38 @@
+// Lauren Smith
+// Homework 14, File Integer Reader
+// October 11, 2023
+import java.io.*;
+import java.util.*;
+public class FileIntegerReader{
+public static void main (String [] args){
+    FileInputStream in = null;
+    boolean fileNotOpen = true;
+    double count = 0;
+    double sum = 0;
+    Scanner kb = new Scanner(System.in);
+    while (fileNotOpen){
+        System.out.println("Enter the name of a text file to view information: ");
+        String fileName = kb.nextLine();
+        try { 
+            in = new FileInputStream(fileName);
+            fileNotOpen = false;
+    } catch (FileNotFoundException e1) {
+        System.out.println("Not a valid file. Please try again.");
+    }//end try catch
+    }//end whileloop
+    System.out.println("Here's a list of integers inside the file: ");
+    Scanner file = new Scanner(in);
+    while (file.hasNextInt() == true)
+    {
+        int currentNum = file.nextInt();
+        System.out.println(currentNum);
+        count++;
+        sum = sum + currentNum;
+    }//end whileloop
+    System.out.println("Number of integers in file: " + count);
+    System.out.println("Sum of all integers in file: " + sum);
+    double mean = (sum / count);
+    System.out.print("Mean of all integers in file: " + mean);
+    file.close();
+}//end main
+}//end class

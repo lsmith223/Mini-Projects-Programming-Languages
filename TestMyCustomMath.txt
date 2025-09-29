@@ -1,0 +1,42 @@
+// Lauren Smith
+// 10/19/23
+// Homework 18 
+import java.util.*;
+public class TestMyCustomMath {
+    public static void main (String [] args){
+        Scanner kb = new Scanner(System.in);
+        //declaring and getting variables for distance 3D formula
+        System.out.println("Find the distance of a 3D shape using 3 points");
+        System.out.println("Enter x1: ");
+        double x1 = kb.nextDouble();
+        System.out.println("Enter y1: ");
+        double y1 = kb.nextDouble();
+        System.out.println("Enter z1: ");
+        double z1 = kb.nextDouble();
+        System.out.println("Enter x2: ");
+        double x2 = kb.nextDouble();
+        System.out.println("Enter y2: ");
+        double y2 = kb.nextDouble();
+        System.out.println("Enter z2: ");
+        double z2 = kb.nextDouble();
+        // call method 
+        // uses the 3d distance formula with user inputs and returns the 3d distance of an object
+        double distance1 = MyCustomMath.distance3D(x1, x2, y1, y2, z1, z2);
+        // print ans
+        System.out.println("The distance of your 3D object is: " + distance1); 
+        
+        // declaring and getting variables for law of cosines formula
+        System.out.println("Find the cosine of a triangle using side lengths a & b");
+        System.out.println("Please enter side length a: ");
+        double a = kb.nextDouble();
+        System.out.println("Please enter side length b: ");
+        double b = kb.nextDouble();
+        System.out.println("Please enter theta: ");
+        double d = kb.nextDouble();
+        //call method
+        // uses the law of cosines formula in order to return the missing side of the triangle, using the variables the user inputted
+        double c = MyCustomMath.lawOfCosines(a, b, d);
+        //print ans
+        System.out.print("The missing sidelength of your triangle is: " + c);
+    } //end main
+} //end class :3 

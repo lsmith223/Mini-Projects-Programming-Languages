@@ -1,0 +1,29 @@
+// Lauren Smith
+// Started 3/13/24
+
+//1
+import javax.swing.JPanel;
+import java.awt.Color;
+import java.awt.Graphics;
+import java.awt.Font;
+
+public class SkyPanel extends JPanel{
+private String score;
+public void setScore(int s){
+int input = s * 10;
+score = input + "";
+}
+
+public SkyPanel(){
+setBackground(Color.CYAN);
+score = "0";
+}
+
+public void paintComponent(Graphics g){
+super.paintComponent(g);
+g.setColor(Color.WHITE);
+g.setFont(new Font("Serif", Font.BOLD, 32));
+// drawString draws a text, with the parameters (String,x,y)
+g.drawString(score,480,40);
+}
+}
